@@ -1328,6 +1328,14 @@ export const Dex = new class implements ModdedDex {
 				id = toID(auraSpecies.baseSpecies);
 			}
 		}
+		// Delta formes use the base species icon
+			const deltaSpecies =
+	window.BattleTeambuilderTable?.gen3deltaspecies?.overrideSpeciesData?.[id];
+
+if (deltaSpecies?.forme === 'Delta' && deltaSpecies.baseSpecies) {
+	id = toID(deltaSpecies.baseSpecies);
+}
+
 		let num = this.getPokemonIconNum(id, pokemon?.gender === 'F', facingLeft);
 
 		let top = Math.floor(num / 12) * 30;
